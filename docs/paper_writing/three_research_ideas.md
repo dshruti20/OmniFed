@@ -30,7 +30,7 @@ Each facility sends when ready, compressed to suit its own link
 
 Each facility sends when its own round ends. The server applies the update at once, weighted by its age and by how hard it was compressed.
 
-### The pitch
+### Idea
 
 Today's rounds are synchronous: round time is the slowest facility's compute plus transfer, and fast facilities sit idle. Two changes, used together:
 
@@ -120,7 +120,7 @@ With fixed pieces
 
 Today the leader, Lustre and the server each hold the full model. With fixed pieces, every rank sends its own piece and the server keeps only the piece it is adding.
 
-### The pitch
+### Idea
 
 Today, for a TorchTitan client (`save_and_consolidate` and `load_global_model` in `src/omnifed/torchtitan/backend.py`):
 
@@ -232,7 +232,7 @@ The same facility can run as one large client or several smaller ones
 
 The two ends already run in OmniFed. The middle option, several mid-sized clients with an inner and an outer sync, is the new setting this idea explores.
 
-### The pitch
+### Idea
 
 A facility with G GPUs can run as:
 
